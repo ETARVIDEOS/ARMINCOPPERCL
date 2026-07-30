@@ -132,26 +132,36 @@ document.addEventListener('DOMContentLoaded', () => {
         // Initial render
         renderProducts(productsData);
 
-        // Search Logic
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                const term = e.target.value.toLowerCase();
-                const filtered = productsData.filter(p => 
-                    p.name.toLowerCase().includes(term) || 
-                    p.description.toLowerCase().includes(term)
-                );
-                renderProducts(filtered);
-                
-                // Scroll to products section if typing
-                if(term.length > 2) {
-                    const productsSection = document.getElementById('productos');
-                    if (productsSection) {
-                        const top = productsSection.getBoundingClientRect().top + window.scrollY - 100;
-                        window.scrollTo({ top, behavior: 'smooth' });
+        // Search Logic for Desktop and Mobile
+        const searchInputs = [document.getElementById('search-input'), document.getElementById('search-input-mobile')];
+        
+        searchInputs.forEach(input => {
+            if (input) {
+                input.addEventListener('input', (e) => {
+                    const term = e.target.value.toLowerCase();
+                    
+                    // Sync the inputs if needed
+                    searchInputs.forEach(syncInput => {
+                        if (syncInput && syncInput !== input) syncInput.value = term;
+                    });
+                    
+                    const filtered = productsData.filter(p => 
+                        p.name.toLowerCase().includes(term) || 
+                        p.description.toLowerCase().includes(term)
+                    );
+                    renderProducts(filtered);
+                    
+                    // Scroll to products section if typing
+                    if(term.length > 2 && window.location.pathname.includes('index.html')) {
+                        const productsSection = document.getElementById('productos');
+                        if (productsSection) {
+                            const top = productsSection.getBoundingClientRect().top + window.scrollY - 100;
+                            window.scrollTo({ top, behavior: 'smooth' });
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
+        });
     }
 
     // 7. RENDER PRODUCT DETAILS EN PRODUCTO.HTML

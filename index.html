@@ -18,10 +18,19 @@
 <body class="antialiased bg-brand-light">
     <div id="app">
         <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white shadow-md py-4" id="main-header">
-            <div class="container-custom flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-2">
-                    <img src="/logos/logo-armin-sin-fondo.png" alt="Armin Copper Logo" class="h-12 md:h-16">
+            <div class="container-custom flex justify-between items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2 shrink-0 z-50">
+                    <img src="/logos/logo-armin-sin-fondo.png" alt="Armin Copper Logo" class="h-10 md:h-16">
                 </a>
+                
+                <!-- Mobile Search -->
+                <div class="md:hidden flex-grow flex justify-center">
+                    <div class="flex items-center border border-gray-300 rounded-full px-2 py-1.5 bg-gray-50 focus-within:border-brand-yellow w-full max-w-[180px]">
+                        <input type="text" id="search-input-mobile" placeholder="Buscar..." class="bg-transparent outline-none text-xs w-full text-brand-blue">
+                        <span class="text-gray-400 text-xs">🔍</span>
+                    </div>
+                </div>
+
                 <div class="hidden md:flex items-center gap-8">
                     <nav class="flex gap-6 font-semibold text-brand-blue">
                         <a href="index.html#inicio" class="hover:text-brand-yellow transition-colors">Inicio</a>
@@ -34,7 +43,7 @@
                         <span class="text-gray-400">🔍</span>
                     </div>
                 </div>
-                <button class="md:hidden text-3xl text-brand-blue" id="menu-toggle">☰</button>
+                <button class="md:hidden text-3xl text-brand-blue shrink-0 z-50 px-1" id="menu-toggle">☰</button>
             </div>
             <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-4 py-4 px-4 flex flex-col gap-4 shadow-lg absolute w-full left-0">
                 <a href="index.html#inicio" class="font-bold text-brand-blue">Inicio</a>

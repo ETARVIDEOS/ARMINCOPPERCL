@@ -131,20 +131,43 @@ document.addEventListener('DOMContentLoaded', () => {
     if (productsGrid) {
         // Initial render
         renderProducts(productsData);
+    }
 
-        // Search Logic for Desktop and Mobile
-        const searchInputs = [document.getElementById('search-input'), document.getElementById('search-input-mobile')];
-        
-        searchInputs.forEach(input => {
-            if (input) {
-                input.addEventListener('input', (e) => {
-                    const term = e.target.value.toLowerCase();
-                    
-                    // Sync the inputs if needed
-                    searchInputs.forEach(syncInput => {
-                        if (syncInput && syncInput !== input) syncInput.value = term;
-                    });
-                    
+    // Search Logic for Desktop and Mobile (Global)
+    const searchInputs = [document.getElementById('search-input'), document.getElementById('search-input-mobile')];
+    
+    // Handle search query from URL (if redirected from another page)
+    const urlParamsSearch = new URLSearchParams(window.location.search);
+    const searchQuery = urlParamsSearch.get('search');
+    
+    if (searchQuery && productsGrid) {
+        searchInputs.forEach(input => { if(input) input.value = searchQuery; });
+        const term = searchQuery.toLowerCase();
+        const filtered = productsData.filter(p => 
+            p.name.toLowerCase().includes(term) || 
+            p.description.toLowerCase().includes(term)
+        );
+        renderProducts(filtered);
+        setTimeout(() => {
+            const productsSection = document.getElementById('productos');
+            if (productsSection) {
+                const top = productsSection.getBoundingClientRect().top + window.scrollY - 100;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        }, 500);
+    }
+
+    searchInputs.forEach(input => {
+        if (input) {
+            input.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                
+                // Sync the inputs if needed
+                searchInputs.forEach(syncInput => {
+                    if (syncInput && syncInput !== input) syncInput.value = term;
+                });
+                
+                if (productsGrid) {
                     const filtered = productsData.filter(p => 
                         p.name.toLowerCase().includes(term) || 
                         p.description.toLowerCase().includes(term)
@@ -152,17 +175,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     renderProducts(filtered);
                     
                     // Scroll to products section if typing
-                    if(term.length > 2 && window.location.pathname.includes('index.html')) {
+                    if(term.length > 2) {
                         const productsSection = document.getElementById('productos');
                         if (productsSection) {
                             const top = productsSection.getBoundingClientRect().top + window.scrollY - 100;
                             window.scrollTo({ top, behavior: 'smooth' });
                         }
                     }
-                });
-            }
-        });
-    }
+                }
+            });
+
+            // Redirect if pressing Enter on a page that doesn't have productsGrid
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !productsGrid) {
+                    window.location.href = `index.html?search=${encodeURIComponent(e.target.value)}`;
+                }
+            });
+        }
+    });
 
     // 7. RENDER PRODUCT DETAILS EN PRODUCTO.HTML
     const productContainer = document.getElementById('product-container');

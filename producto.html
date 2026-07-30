@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Armin Copper SpA. Detalles de producto y opciones de medida.">
+    <meta name="keywords" content="Armin Copper, productos, especificaciones, minería">
+    <meta property="og:title" content="Armin Copper | Detalles de Producto">
+    <meta property="og:type" content="website">
+    <title>Armin Copper | Detalles de Producto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased bg-brand-light pt-24">
+    <div id="app">
+        <!-- Header -->
+        <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white shadow-md py-4" id="main-header">
+            <div class="container-custom flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="/logos/logo-armin-sin-fondo.png" alt="Armin Copper Logo" class="h-12 md:h-16">
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <nav class="flex gap-6 font-semibold text-brand-blue">
+                        <a href="index.html#inicio" class="hover:text-brand-yellow transition-colors">Inicio</a>
+                        <a href="index.html#nosotros" class="hover:text-brand-yellow transition-colors">Nosotros</a>
+                        <a href="index.html#productos" class="text-brand-yellow transition-colors">Productos</a>
+                        <a href="index.html#contacto" class="hover:text-brand-yellow transition-colors">Contacto</a>
+                    </nav>
+                </div>
+                <button class="md:hidden text-3xl text-brand-blue" id="menu-toggle">☰</button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-4 py-4 px-4 flex flex-col gap-4 shadow-lg absolute w-full left-0">
+                <a href="index.html#inicio" class="font-bold text-brand-blue">Inicio</a>
+                <a href="index.html#nosotros" class="font-bold text-brand-blue">Nosotros</a>
+                <a href="index.html#productos" class="font-bold text-brand-blue">Productos</a>
+                <a href="index.html#contacto" class="font-bold text-brand-blue">Contacto</a>
+            </div>
+        </header>
+
+        <!-- Product Details Section -->
+        <section class="section-padding bg-white min-h-[60vh]">
+            <div class="container-custom">
+                <!-- Fallback Loading / Not Found -->
+                <div id="product-loading" class="text-center py-20">
+                    <h2 class="text-2xl text-brand-blue">Cargando producto...</h2>
+                </div>
+
+                <div id="product-container" class="hidden fade-up">
+                    <div class="mb-8">
+                        <a href="index.html#productos" class="text-brand-blue font-bold hover:text-brand-yellow transition-colors flex items-center gap-2 mb-6">
+                            <span>&larr; Volver al catálogo</span>
+                        </a>
+                        <h1 id="prod-name" class="text-4xl md:text-5xl font-bold text-brand-blue mb-4">Nombre del Producto</h1>
+                        <p id="prod-desc" class="text-xl text-gray-600 max-w-3xl">Descripción</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <!-- Imagen Principal -->
+                        <div class="bg-gray-100 rounded-3xl p-8 flex items-center justify-center border border-gray-200 shadow-inner min-h-[300px]">
+                            <img id="prod-img" src="" alt="Producto" class="max-w-full max-h-[400px] object-contain">
+                        </div>
+
+                        <!-- Opciones de Medida -->
+                        <div>
+                            <h3 class="text-2xl text-brand-blue mb-6 border-b pb-4">Opciones Disponibles</h3>
+                            <div id="prod-sizes" class="space-y-4 max-h-[500px] overflow-y-auto pr-4 custom-scrollbar">
+                                <!-- JS inyectará las tarjetas de medidas aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-brand-blue text-white pt-16 pb-8 border-t-8 border-brand-yellow">
+            <div class="container-custom">
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div>
+                        <img src="/logos/logo-armin-sin-fondo.png" alt="Armin Copper Logo" class="h-16 mb-4 filter brightness-0 invert">
+                        <p class="opacity-80 mt-4 max-w-sm">Trabajamos con proveedores internacionales para garantizar productos confiables y un alto estándar en cada suministro.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 text-brand-yellow">Enlaces de Interés</h4>
+                        <ul class="space-y-2 opacity-90">
+                            <li><a href="index.html#inicio" class="hover:text-brand-yellow transition-colors">Inicio</a></li>
+                            <li><a href="index.html#nosotros" class="hover:text-brand-yellow transition-colors">Quiénes Somos</a></li>
+                            <li><a href="index.html#productos" class="hover:text-brand-yellow transition-colors">Catálogo</a></li>
+                            <li><a href="index.html#contacto" class="hover:text-brand-yellow transition-colors">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 text-brand-yellow">Atención</h4>
+                        <p class="opacity-90">WhatsApp: +56 9 5063 2401</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <a href="https://wa.me/56950632401" target="_blank" class="whatsapp-float fixed bottom-6 right-6 z-50 hover:scale-110 drop-shadow-2xl" title="Contactar por WhatsApp">
+            <img src="/WHATSAPP/LOGO-WHATSAPP.png" alt="WhatsApp" class="w-16 h-16 relative z-10">
+        </a>
+    </div>
+
+    <!-- Main script -->
+    <script type="module" src="/src/main.js"></script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</body>
+</html>
